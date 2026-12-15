@@ -7,101 +7,114 @@
 <title>ZEAD MOVIES</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090d18;color:white;font-family:Arial,sans-serif}
-header{background:#111a2b;padding:20px;text-align:center;border-bottom:2px solid #eab308}
-h1{color:#facc15;font-size:30px;margin:5px}
-header p{color:#aaa}
-nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:15px}
-button,select,input{padding:12px;border-radius:9px;border:1px solid #374151;background:#182337;color:white}
-input{width:90%;max-width:500px}
-.search{text-align:center;padding:15px}
-h2{text-align:center;color:#facc15}
+body{margin:0;background:#10121b;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#191d2b;text-align:center}
+h1{color:#20d9e8;margin:0}
+nav{display:flex;justify-content:center;gap:10px;padding:15px;flex-wrap:wrap}
+button,select,input{padding:12px;border:0;border-radius:9px}
+button{background:#19c9d8;color:#07131a;font-weight:bold;cursor:pointer}
+input,select{background:#252b3b;color:white}
+.search{display:block;width:90%;max-width:500px;margin:10px auto}
+h2{text-align:center;color:#20d9e8}
 .movies{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px;padding:15px}
-.movie{background:#172236;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:14px}
-.poster{height:190px;display:flex;align-items:center;justify-content:center;font-size:55px;background:linear-gradient(135deg,#283b62,#111827)}
-.movie h3{font-size:16px}
-.movie p{color:#aaa;font-size:13px}
-.movie a{display:inline-block;background:#eab308;color:#111;padding:9px 16px;border-radius:7px;text-decoration:none;font-weight:bold}
-footer{text-align:center;padding:25px;background:#111a2b;color:#aaa}
+.movie{background:#202536;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:12px}
+.movie img{width:100%;height:220px;object-fit:cover;background:#303747}
+.movie h3{font-size:15px;padding:0 5px}
+.movie p{color:#aaa;font-size:12px}
+footer{text-align:center;padding:25px;color:#888}
 </style>
 </head>
 <body>
-
 <header>
 <h1>🎬 ZEAD MOVIES</h1>
-<p id="subtitle">باشترین جیهانی فیلم</p>
+<p>Welcome to ZEAD MOVIES</p>
 </header>
 
 <nav>
 <select id="language" onchange="changeLanguage()">
 <option value="ku">کوردی</option>
+<option value="ar">العربية</option>
 <option value="en">English</option>
 </select>
-<select id="country">
-<option value="iq">Iraq 🇮🇶</option>
-<option value="de">Germany 🇩🇪</option>
+<select id="category" onchange="showMovies()">
+<option value="all">All Movies</option>
+<option value="Action">Action</option>
+<option value="Comedy">Comedy</option>
+<option value="Drama">Drama</option>
+<option value="Animation">Animation</option>
 </select>
 </nav>
 
-<div class="search">
-<input id="search" placeholder="گەڕان بۆ فیلم..." oninput="filterMovies()">
-</div>
+<input class="search" id="search" placeholder="Search movies..." oninput="showMovies()">
 
-<h2 id="heading">🎥 فیلمەکان</h2>
+<h2 id="heading">فیلمەکان</h2>
 <div class="movies" id="movies"></div>
 
-<footer>
-<h2>ZEAD MOVIES</h2>
-<p>© 2026 ZEAD MOVIES</p>
-<p>Movie discovery website</p>
-</footer>
+<footer>© 2026 ZEAD MOVIES</footer>
 
 <script>
 const films=[
-["Avatar: The Way of Water","2022","🌊"],
-["Avengers: Endgame","2019","🦸"],
-["Titanic","1997","🚢"],
-["Fast X","2023","🏎️"],
-["The Batman","2022","🦇"],
-["Spider-Man","2021","🕷️"],
-["Joker","2019","🤡"],
-["Interstellar","2014","🚀"],
-["Inception","2010","🌀"],
-["The Lion King","2019","🦁"],
-["John Wick","2023","🔫"],
-["Frozen","2013","❄️"]
+["Inception","Action",2010],
+["Interstellar","Drama",2014],
+["The Dark Knight","Action",2008],
+["Avatar","Action",2009],
+["Titanic","Drama",1997],
+["Joker","Drama",2019],
+["Frozen","Animation",2013],
+["Toy Story","Animation",1995],
+["The Lion King","Animation",1994],
+["Home Alone","Comedy",1990],
+["Gladiator","Action",2000],
+["Coco","Animation",2017],
+["Up","Animation",2009],
+["Finding Nemo","Animation",2003],
+["The Matrix","Action",1999],
+["John Wick","Action",2014],
+["The Avengers","Action",2012],
+["Spider-Man","Action",2002],
+["Inside Out","Animation",2015],
+["The Godfather","Drama",1972]
 ];
 
-let lang="ku";
+const posters=[
+"tt1375666","tt0816692","tt0468569","tt0499549",
+"tt0120338","tt7286456","tt2294629","tt0114709",
+"tt0110357","tt0099785","tt0172495","tt2380307",
+"tt1049413","tt0266543","tt0133093","tt2911666",
+"tt0848228","tt0145487","tt2096673","tt0068646"
+];
 
-function showMovies(list){
-document.getElementById("movies").innerHTML=list.map(f=>`
-<div class="movie">
-<div class="poster">${f[2]}</div>
-<h3>${f[0]}</h3>
-<p>${f[1]}</p>
-<a href="https://www.justwatch.com/${document.getElementById('country').value}/search?q=${encodeURIComponent(f[0])}" target="_blank">
-${lang==="ku"?"بینینی فیلم":"Find movie"}
-</a>
-</div>`).join("");
-}
-
-function filterMovies(){
+function showMovies(){
 let q=document.getElementById("search").value.toLowerCase();
-showMovies(films.filter(f=>f[0].toLowerCase().includes(q)));
+let cat=document.getElementById("category").value;
+let list=films.filter(f=>
+f[0].toLowerCase().includes(q)&&
+(cat==="all"||f[1]===cat)
+);
+document.getElementById("movies").innerHTML=list.map(f=>{
+let i=films.indexOf(f);
+return `<div class="movie">
+<img src="https://images.example.invalid/${posters[i]}.jpg"
+onerror="this.src='https://placehold.co/300x450/202536/ffffff?text=ZEAD+MOVIES'">
+<h3>${f[0]}</h3>
+<p>${f[1]} • ${f[2]}</p>
+<button onclick="details('${f[0]}')">Details</button>
+</div>`;
+}).join("");
 }
-
+function details(name){
+alert(name+" - ZEAD MOVIES");
+}
 function changeLanguage(){
-lang=document.getElementById("language").value;
-document.getElementById("subtitle").innerText=lang==="ku"?"باشترین جیهانی فیلم":"The world of movies";
-document.getElementById("heading").innerText=lang==="ku"?"🎥 فیلمەکان":"🎥 Movies";
-document.getElementById("search").placeholder=lang==="ku"?"گەڕان بۆ فیلم...":"Search movies...";
-filterMovies();
+let l=document.getElementById("language").value;
+document.getElementById("heading").textContent=
+l==="ku"?"فیلمەکان":l==="ar"?"الأفلام":"Movies";
+document.getElementById("search").placeholder=
+l==="ku"?"گەڕان بەدوای فیلم...":l==="ar"?"ابحث عن فيلم...":"Search movies...";
 }
-
-document.getElementById("country").onchange=filterMovies;
-showMovies(films);
+showMovies();
 </script>
 </body>
 </html>
+
 
