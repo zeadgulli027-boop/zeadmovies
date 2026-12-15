@@ -7,27 +7,27 @@
 <title>ZEAD MOVIES</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#10121b;color:white;font-family:Arial,sans-serif}
-header{padding:22px;background:#191d2b;text-align:center}
-h1{color:#20d9e8;margin:0}
-nav{display:flex;justify-content:center;gap:10px;padding:15px;flex-wrap:wrap}
-button,select,input{padding:12px;border:0;border-radius:9px}
-button{background:#19c9d8;color:#07131a;font-weight:bold;cursor:pointer}
-input,select{background:#252b3b;color:white}
-.search{display:block;width:90%;max-width:500px;margin:10px auto}
-h2{text-align:center;color:#20d9e8}
+body{margin:0;background:#0b1020;color:white;font-family:Arial}
+header{text-align:center;padding:25px;background:#151d35}
+h1{color:#16d9e8;font-size:32px}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:15px}
+input,select{padding:12px;border:0;border-radius:8px;background:#222c45;color:white}
+#search{display:block;width:90%;max-width:500px;margin:10px auto}
 .movies{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px;padding:15px}
-.movie{background:#202536;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:12px}
-.movie img{width:100%;height:220px;object-fit:cover;background:#303747}
+.movie{background:#1b2540;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:12px}
+.movie img{width:100%;height:220px;object-fit:cover}
 .movie h3{font-size:15px;padding:0 5px}
-.movie p{color:#aaa;font-size:12px}
-footer{text-align:center;padding:25px;color:#888}
+.movie p{color:#aaa;font-size:13px}
+button{background:#16d9e8;border:0;padding:10px 18px;border-radius:8px;font-weight:bold}
+h2{text-align:center;color:#16d9e8}
+footer{text-align:center;padding:25px;color:#aaa}
 </style>
 </head>
 <body>
+
 <header>
 <h1>🎬 ZEAD MOVIES</h1>
-<p>Welcome to ZEAD MOVIES</p>
+<p>Movies • Series • Entertainment</p>
 </header>
 
 <nav>
@@ -39,13 +39,13 @@ footer{text-align:center;padding:25px;color:#888}
 <select id="category" onchange="showMovies()">
 <option value="all">All Movies</option>
 <option value="Action">Action</option>
-<option value="Comedy">Comedy</option>
-<option value="Drama">Drama</option>
 <option value="Animation">Animation</option>
+<option value="Drama">Drama</option>
+<option value="Comedy">Comedy</option>
 </select>
 </nav>
 
-<input class="search" id="search" placeholder="Search movies..." oninput="showMovies()">
+<input id="search" placeholder="Search movies..." oninput="showMovies()">
 
 <h2 id="heading">فیلمەکان</h2>
 <div class="movies" id="movies"></div>
@@ -54,34 +54,26 @@ footer{text-align:center;padding:25px;color:#888}
 
 <script>
 const films=[
-["Inception","Action",2010],
-["Interstellar","Drama",2014],
-["The Dark Knight","Action",2008],
-["Avatar","Action",2009],
-["Titanic","Drama",1997],
-["Joker","Drama",2019],
-["Frozen","Animation",2013],
-["Toy Story","Animation",1995],
-["The Lion King","Animation",1994],
-["Home Alone","Comedy",1990],
-["Gladiator","Action",2000],
-["Coco","Animation",2017],
-["Up","Animation",2009],
-["Finding Nemo","Animation",2003],
-["The Matrix","Action",1999],
-["John Wick","Action",2014],
-["The Avengers","Action",2012],
-["Spider-Man","Action",2002],
-["Inside Out","Animation",2015],
-["The Godfather","Drama",1972]
-];
-
-const posters=[
-"tt1375666","tt0816692","tt0468569","tt0499549",
-"tt0120338","tt7286456","tt2294629","tt0114709",
-"tt0110357","tt0099785","tt0172495","tt2380307",
-"tt1049413","tt0266543","tt0133093","tt2911666",
-"tt0848228","tt0145487","tt2096673","tt0068646"
+["Inception","Action",2010,"tt1375666"],
+["Interstellar","Drama",2014,"tt0816692"],
+["The Dark Knight","Action",2008,"tt0468569"],
+["Avatar","Action",2009,"tt0499549"],
+["Titanic","Drama",1997,"tt0120338"],
+["Frozen","Animation",2013,"tt2294629"],
+["Toy Story","Animation",1995,"tt0114709"],
+["The Lion King","Animation",1994,"tt0110357"],
+["Home Alone","Comedy",1990,"tt0099785"],
+["Gladiator","Action",2000,"tt0172495"],
+["Coco","Animation",2017,"tt2380307"],
+["Up","Animation",2009,"tt1049413"],
+["Finding Nemo","Animation",2003,"tt0266543"],
+["The Matrix","Action",1999,"tt0133093"],
+["The Avengers","Action",2012,"tt0848228"],
+["Spider-Man","Action",2002,"tt0145487"],
+["Inside Out","Animation",2015,"tt2096673"],
+["The Godfather","Drama",1972,"tt0068646"],
+["Jumanji","Comedy",1995,"tt0113497"],
+["Shrek","Animation",2001,"tt0126029"]
 ];
 
 function showMovies(){
@@ -91,26 +83,30 @@ let list=films.filter(f=>
 f[0].toLowerCase().includes(q)&&
 (cat==="all"||f[1]===cat)
 );
-document.getElementById("movies").innerHTML=list.map(f=>{
-let i=films.indexOf(f);
-return `<div class="movie">
-<img src="https://images.example.invalid/${posters[i]}.jpg"
-onerror="this.src='https://placehold.co/300x450/202536/ffffff?text=ZEAD+MOVIES'">
+
+document.getElementById("movies").innerHTML=list.map(f=>`
+<div class="movie">
+<img src="https://images.metahub.space/poster/medium/${f[3]}/img"
+alt="${f[0]} poster"
+onerror="this.src='https://placehold.co/300x450/1b2540/ffffff?text=ZEAD+MOVIES'">
 <h3>${f[0]}</h3>
 <p>${f[1]} • ${f[2]}</p>
 <button onclick="details('${f[0]}')">Details</button>
-</div>`;
-}).join("");
+</div>
+`).join("");
 }
+
 function details(name){
-alert(name+" - ZEAD MOVIES");
+alert(name+" - Check legal streaming availability.");
 }
+
 function changeLanguage(){
 let l=document.getElementById("language").value;
 document.getElementById("heading").textContent=
 l==="ku"?"فیلمەکان":l==="ar"?"الأفلام":"Movies";
 document.getElementById("search").placeholder=
-l==="ku"?"گەڕان بەدوای فیلم...":l==="ar"?"ابحث عن فيلم...":"Search movies...";
+l==="ku"?"گەڕان بەدوای فیلم...":
+l==="ar"?"ابحث عن فيلم...":"Search movies...";
 }
 showMovies();
 </script>
