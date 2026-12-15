@@ -1,1 +1,107 @@
 
+<!DOCTYPE html>
+<html lang="ku">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZEAD MOVIES</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d18;color:white;font-family:Arial,sans-serif}
+header{background:#111a2b;padding:20px;text-align:center;border-bottom:2px solid #eab308}
+h1{color:#facc15;font-size:30px;margin:5px}
+header p{color:#aaa}
+nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:15px}
+button,select,input{padding:12px;border-radius:9px;border:1px solid #374151;background:#182337;color:white}
+input{width:90%;max-width:500px}
+.search{text-align:center;padding:15px}
+h2{text-align:center;color:#facc15}
+.movies{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px;padding:15px}
+.movie{background:#172236;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:14px}
+.poster{height:190px;display:flex;align-items:center;justify-content:center;font-size:55px;background:linear-gradient(135deg,#283b62,#111827)}
+.movie h3{font-size:16px}
+.movie p{color:#aaa;font-size:13px}
+.movie a{display:inline-block;background:#eab308;color:#111;padding:9px 16px;border-radius:7px;text-decoration:none;font-weight:bold}
+footer{text-align:center;padding:25px;background:#111a2b;color:#aaa}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎬 ZEAD MOVIES</h1>
+<p id="subtitle">باشترین جیهانی فیلم</p>
+</header>
+
+<nav>
+<select id="language" onchange="changeLanguage()">
+<option value="ku">کوردی</option>
+<option value="en">English</option>
+</select>
+<select id="country">
+<option value="iq">Iraq 🇮🇶</option>
+<option value="de">Germany 🇩🇪</option>
+</select>
+</nav>
+
+<div class="search">
+<input id="search" placeholder="گەڕان بۆ فیلم..." oninput="filterMovies()">
+</div>
+
+<h2 id="heading">🎥 فیلمەکان</h2>
+<div class="movies" id="movies"></div>
+
+<footer>
+<h2>ZEAD MOVIES</h2>
+<p>© 2026 ZEAD MOVIES</p>
+<p>Movie discovery website</p>
+</footer>
+
+<script>
+const films=[
+["Avatar: The Way of Water","2022","🌊"],
+["Avengers: Endgame","2019","🦸"],
+["Titanic","1997","🚢"],
+["Fast X","2023","🏎️"],
+["The Batman","2022","🦇"],
+["Spider-Man","2021","🕷️"],
+["Joker","2019","🤡"],
+["Interstellar","2014","🚀"],
+["Inception","2010","🌀"],
+["The Lion King","2019","🦁"],
+["John Wick","2023","🔫"],
+["Frozen","2013","❄️"]
+];
+
+let lang="ku";
+
+function showMovies(list){
+document.getElementById("movies").innerHTML=list.map(f=>`
+<div class="movie">
+<div class="poster">${f[2]}</div>
+<h3>${f[0]}</h3>
+<p>${f[1]}</p>
+<a href="https://www.justwatch.com/${document.getElementById('country').value}/search?q=${encodeURIComponent(f[0])}" target="_blank">
+${lang==="ku"?"بینینی فیلم":"Find movie"}
+</a>
+</div>`).join("");
+}
+
+function filterMovies(){
+let q=document.getElementById("search").value.toLowerCase();
+showMovies(films.filter(f=>f[0].toLowerCase().includes(q)));
+}
+
+function changeLanguage(){
+lang=document.getElementById("language").value;
+document.getElementById("subtitle").innerText=lang==="ku"?"باشترین جیهانی فیلم":"The world of movies";
+document.getElementById("heading").innerText=lang==="ku"?"🎥 فیلمەکان":"🎥 Movies";
+document.getElementById("search").placeholder=lang==="ku"?"گەڕان بۆ فیلم...":"Search movies...";
+filterMovies();
+}
+
+document.getElementById("country").onchange=filterMovies;
+showMovies(films);
+</script>
+</body>
+</html>
+
