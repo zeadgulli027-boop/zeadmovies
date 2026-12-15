@@ -1,5 +1,6 @@
+
 <!DOCTYPE html>
-<html lang="ku">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +8,7 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080d18;color:white;font-family:Arial}
-header{padding:22px;text-align:center;background:#111c32}
+header{text-align:center;padding:25px;background:#111c32}
 h1{color:#36b8ff;margin:0}
 .controls{display:flex;gap:10px;padding:15px;flex-wrap:wrap}
 input,select{padding:13px;border:0;border-radius:9px;background:#1b2940;color:white;flex:1;min-width:130px}
@@ -17,41 +18,65 @@ input,select{padding:13px;border:0;border-radius:9px;background:#1b2940;color:wh
 .movie h3{font-size:14px;padding:0 9px}
 .movie p{padding:0 9px;color:#aabbd3;font-size:12px}
 .movie a{display:block;margin:9px;padding:10px;text-align:center;background:#087dc1;color:white;text-decoration:none;border-radius:7px}
+#status{text-align:center;padding:15px;color:#ffca55}
 </style>
 </head>
 <body>
+
 <header>
 <h1>🎬 ZEAD MOVIES</h1>
 <p>Discover your favorite movies</p>
 </header>
 
 <div class="controls">
-<input id="search" placeholder="Search movies..." oninput="searchMovies()">
-<select id="language" onchange="changeLanguage()">
+<input id="search" placeholder="Search movies...">
+<select id="language">
 <option value="en-US">English</option>
 <option value="ar">العربية</option>
-<option value="ku">کوردی</option>
 </select>
+<button onclick="loadMovies()">Search</button>
 </div>
 
-<div id="movies">Loading movies...</div>
+<div id="status">Loading movies...</div>
+<div id="movies"></div>
 
 <script>
 const API_KEY = "YOUR_TMDB_API_KEY";
-let lang = "en-US";
+let page = 1;
 
-async function loadMovies(query="") {
+async function loadMovies(){
  const box=document.getElementById("movies");
- box.innerHTML="Loading...";
- try {
-  const url=query
-   ? `https://api.themoviedb.org/3/search/movie?api_key=${API_KEY}&language=${lang}&query=${encodeURIComponent(query)}`
-   : `https://api.themoviedb.org/3/movie/popular?api_key=${API_KEY}&language=${lang}&page=1`;
+ const status=document.getElementById("status");
+ const query=document.getElementById("search").value.trim();
+ const lang=document.getElementById("language").value;
+
+ if(API_KEY==="YOUR_TMDB_API_KEY"){
+  status.textContent="Please add your TMDB API key first.";
+  return;
+ }
+
+ status.textContent="Loading movies...";
+ box.innerHTML="";
+
+ try{
+  const endpoint=query
+   ? "search/movie"
+   : "movie/popular";
+
+  const url=`https://api.themoviedb.org/3/${endpoint}?api_key=${API_KEY}&language=${lang}&page=${page}&query=${encodeURIComponent(query)}`;
 
   const response=await fetch(url);
-  if(!response.ok) throw new Error("API error");
+  if(!response.ok) throw new Error("TMDB error "+response.status);
+
   const data=await response.json();
-  const movies=data.results.slice(0,100);
+  const movies=data.results||[];
+
+  if(!movies.length){
+   status.textContent="No movies found.";
+   return;
+  }
+
+  status.textContent="Movies: "+data.total_results;
 
   box.innerHTML=movies.map(m=>`
    <div class="movie">
@@ -61,24 +86,20 @@ async function loadMovies(query="") {
      alt="${m.title||"Movie"}">
     <h3>${m.title||""}</h3>
     <p>${m.release_date||""}</p>
-    <a href="https://www.themoviedb.org/movie/${m.id}" target="_blank">Movie details</a>
+    <a href="https://www.themoviedb.org/movie/${m.id}"
+       target="_blank" rel="noopener">Movie Details</a>
    </div>
   `).join("");
- } catch(e) {
-  box.innerHTML="Error loading movies. Check your API key and internet.";
+
+ }catch(error){
+  status.textContent="Error: "+error.message;
  }
 }
 
-function searchMovies(){
- loadMovies(document.getElementById("search").value);
-}
-function changeLanguage(){
- lang=document.getElementById("language").value;
- loadMovies(document.getElementById("search").value);
-}
 loadMovies();
 </script>
 </body>
 </html>
+
 
 
